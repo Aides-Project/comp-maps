@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { fileURLToPath } from "node:url"
+import { fileURLToPath } from 'node:url'
 import { project } from './tools.mjs'
 import connector from '../component/connector/maps.json' with {type: 'json'}
 import cases from './fixtures/contracts.json' with {type: 'json'}
@@ -38,16 +38,16 @@ test('Only place, address and route reads are available to Chat', () => {
 test('Workflow cases exercise approved and blocked callers on each operation', t => {
   const {dir, run} = project(t, component)
   const fixture = new URL('fixtures/contracts.json', import.meta.url)
-  assert.equal(run(['test', '.', fileURLToPath(fixture)]).cases, cases.length)
+  assert.equal(run(['test', 'component', fileURLToPath(fixture)]).cases, cases.length)
   for (const {id, availability} of connector.operations) {
     for (const caller of ['view', 'agent', 'script', 'widget', 'automation']) {
       const expect = availability.includes(caller) ? 'accept' : 'deny'
       assert.ok(cases.some(c => c.operation === id && c.caller === caller && c.expect === expect))
     }
   }
-  const source = join(dir, 'component.json')
+  const source = join(dir, 'component/component.json')
   const manifest = JSON.parse(readFileSync(source, 'utf8'))
   assert.equal(manifest.minAidesVersion, '0.8.1')
   writeFileSync(source, JSON.stringify({...manifest, minAidesVersion: '0.8.0'}))
-  assert.equal(run(['validate', '.'], 1).ok, false)
+  assert.equal(run(['validate', 'component'], 1).ok, false)
 })

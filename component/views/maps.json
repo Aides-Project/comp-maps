@@ -1,0 +1,15 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.maps.name",
+  "state": { "query": "", "from": "", "to": "", "mode": "" },
+  "actions": [
+    { "id": "search", "operation": "search", "name": "@l10n:ui.maps.search", "input": { "query": "$state.query" } },
+    { "id": "geocode", "operation": "geocode", "name": "@l10n:ui.maps.geocode", "input": { "query": "$state.query" } },
+    { "id": "route", "operation": "route", "name": "@l10n:ui.maps.route", "input": { "from": "$state.from", "to": "$state.to", "mode": "$state.mode" } },
+    { "id": "locate", "operation": "locate", "input": {} },
+    { "id": "open", "operation": "open", "input": { "to": "$state.to" } }
+  ],
+  "layout": [
+    { "type": "map", "title": "@l10n:maps.heading", "accessibility": "@l10n:maps.accessibility" }
+  ]
+}

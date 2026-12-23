@@ -1,0 +1,22 @@
+{
+  "component.name": "地图",
+  "component.description": "在 Apple 地图上查找地点和地址、选点，预览步行或驾车路线。",
+  "connector.maps.name": "Apple 地图",
+  "view.maps.name": "地图",
+  "maps.heading": "地点与路线",
+  "maps.accessibility": "Apple 地图。搜索地点或在地图上选点。也可以手动输入坐标，无需共享当前位置。",
+  "ui.maps.query": "地点或地址",
+  "ui.maps.search": "搜索地点",
+  "ui.maps.geocode": "查找地址",
+  "ui.maps.from": "起点",
+  "ui.maps.to": "终点",
+  "ui.maps.walking": "步行",
+  "ui.maps.driving": "驾车",
+  "ui.maps.route": "预览路线",
+  "ui.maps.latitude": "纬度",
+  "ui.maps.longitude": "经度",
+  "ui.maps.select": "使用坐标",
+  "ui.maps.center": "选取地图中心",
+  "ui.maps.choose": "选择此点",
+  "ui.maps.clear": "清空地图"
+}

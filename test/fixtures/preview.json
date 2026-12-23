@@ -1,0 +1,36 @@
+{
+  "search": {
+    "items": [
+      {
+        "name": "Aster Hall",
+        "address": "1 West Sample Road",
+        "point": {
+          "latitude": 12.125,
+          "longitude": -34.25
+        }
+      },
+      {
+        "name": "Aster Hall",
+        "address": "1 East Sample Road",
+        "point": {
+          "latitude": 12.13,
+          "longitude": -34.26
+        }
+      }
+    ]
+  },
+  "route": {
+    "points": [
+      {
+        "latitude": 12.125,
+        "longitude": -34.25
+      },
+      {
+        "latitude": 12.13,
+        "longitude": -34.26
+      }
+    ],
+    "meters": 1300.5,
+    "seconds": 960
+  }
+}

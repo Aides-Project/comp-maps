@@ -8,5 +8,8 @@
   "license": "MIT",
   "connectors": [
     { "id": "maps", "name": "Apple Maps", "entry": "connector/maps.json", "aliases": ["地图", "Apple 地图"] }
+  ],
+  "views": [
+    { "id": "maps", "name": "Maps", "entry": "views/maps.json", "requires": ["connector:maps"] }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "component.name": "Maps",
+  "component.description": "Find places and addresses, choose points and preview walking or driving routes with Apple Maps.",
+  "connector.maps.name": "Apple Maps",
+  "view.maps.name": "Maps",
+  "maps.heading": "Places and routes",
+  "maps.accessibility": "Apple Maps. Search for a place or choose a point on the map. You can enter coordinates without sharing your current location.",
+  "ui.maps.query": "Place or address",
+  "ui.maps.search": "Search places",
+  "ui.maps.geocode": "Find address",
+  "ui.maps.from": "Start",
+  "ui.maps.to": "Destination",
+  "ui.maps.walking": "Walking",
+  "ui.maps.driving": "Driving",
+  "ui.maps.route": "Preview route",
+  "ui.maps.latitude": "Latitude",
+  "ui.maps.longitude": "Longitude",
+  "ui.maps.select": "Use coordinates",
+  "ui.maps.center": "Use map center",
+  "ui.maps.choose": "Choose point",
+  "ui.maps.clear": "Clear map"
+}
