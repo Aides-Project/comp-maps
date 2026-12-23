@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "maps",
+  "name": "Maps",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.1",
+  "description": "Find places and addresses, choose points and preview walking or driving routes with Apple Maps.",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+  "connectors": [
+    { "id": "maps", "name": "Apple Maps", "entry": "connector/maps.json", "aliases": ["地图", "Apple 地图"] }
   ]
 }

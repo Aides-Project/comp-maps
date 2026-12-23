@@ -1,0 +1,238 @@
+{
+  "resources": [{"id": "apple", "type": "resource"}],
+  "operations": [
+    {
+      "id": "search",
+      "name": "Search for places in Apple Maps",
+      "aliases": ["Find places", "搜索地点", "查找地点"],
+      "input": {
+        "type": "object",
+        "properties": {"query": {"type": "string", "minLength": 1, "maxLength": 256}},
+        "required": ["query"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {"type": "string", "minLength": 1, "maxLength": 256},
+                "address": {"type": "string", "minLength": 0, "maxLength": 512},
+                "point": {
+                  "type": "object",
+                  "properties": {
+                    "latitude": {"type": "number", "minimum": -90, "maximum": 90},
+                    "longitude": {"type": "number", "minimum": -180, "maximum": 180}
+                  },
+                  "required": ["latitude", "longitude"],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["name", "address", "point"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["items"],
+        "additionalProperties": false
+      },
+      "effects": ["read", "outbound"],
+      "availability": ["view", "agent"],
+      "resources": ["apple"],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {"id": "apple.maps"},
+        "action": "read"
+      }
+    },
+    {
+      "id": "geocode",
+      "name": "Find an address in Apple Maps",
+      "aliases": ["Address lookup", "查找地址", "地址解析"],
+      "input": {
+        "type": "object",
+        "properties": {"query": {"type": "string", "minLength": 1, "maxLength": 256}},
+        "required": ["query"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {"type": "string", "minLength": 1, "maxLength": 256},
+                "address": {"type": "string", "minLength": 0, "maxLength": 512},
+                "point": {
+                  "type": "object",
+                  "properties": {
+                    "latitude": {"type": "number", "minimum": -90, "maximum": 90},
+                    "longitude": {"type": "number", "minimum": -180, "maximum": 180}
+                  },
+                  "required": ["latitude", "longitude"],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["name", "address", "point"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["items"],
+        "additionalProperties": false
+      },
+      "effects": ["read", "outbound"],
+      "availability": ["view", "agent"],
+      "resources": ["apple"],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {"id": "apple.maps"},
+        "action": "read"
+      }
+    },
+    {
+      "id": "route",
+      "name": "Preview a walking or driving route and travel time",
+      "aliases": ["Travel time", "步行路线", "驾车路线", "预计用时"],
+      "input": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "object",
+            "properties": {
+              "latitude": {"type": "number", "minimum": -90, "maximum": 90},
+              "longitude": {"type": "number", "minimum": -180, "maximum": 180}
+            },
+            "required": ["latitude", "longitude"],
+            "additionalProperties": false
+          },
+          "to": {
+            "type": "object",
+            "properties": {
+              "latitude": {"type": "number", "minimum": -90, "maximum": 90},
+              "longitude": {"type": "number", "minimum": -180, "maximum": 180}
+            },
+            "required": ["latitude", "longitude"],
+            "additionalProperties": false
+          },
+          "mode": {"type": "string", "enum": ["walking", "driving"]}
+        },
+        "required": ["from", "to", "mode"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "points": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 256,
+            "items": {
+              "type": "object",
+              "properties": {
+                "latitude": {"type": "number", "minimum": -90, "maximum": 90},
+                "longitude": {"type": "number", "minimum": -180, "maximum": 180}
+              },
+              "required": ["latitude", "longitude"],
+              "additionalProperties": false
+            }
+          },
+          "meters": {"type": "number", "minimum": 0, "maximum": 50000000},
+          "seconds": {"type": "number", "minimum": 0, "maximum": 50000000}
+        },
+        "required": ["points", "meters", "seconds"],
+        "additionalProperties": false
+      },
+      "effects": ["read", "outbound"],
+      "availability": ["view", "agent"],
+      "resources": ["apple"],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {"id": "apple.maps"},
+        "action": "read"
+      }
+    },
+    {
+      "id": "locate",
+      "name": "Use the selected Mac’s current location once",
+      "aliases": ["获取所选 Mac 的当前位置"],
+      "input": {"type": "object", "properties": {}, "additionalProperties": false},
+      "output": {
+        "type": "object",
+        "properties": {
+          "point": {
+            "type": "object",
+            "properties": {
+              "latitude": {"type": "number", "minimum": -90, "maximum": 90},
+              "longitude": {"type": "number", "minimum": -180, "maximum": 180}
+            },
+            "required": ["latitude", "longitude"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["point"],
+        "additionalProperties": false
+      },
+      "effects": ["read", "execute"],
+      "availability": ["view"],
+      "resources": ["apple"],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {"id": "apple.maps"},
+        "action": "execute"
+      }
+    },
+    {
+      "id": "open",
+      "name": "Open the destination in Apple Maps on the selected Mac",
+      "aliases": ["在所选 Mac 的地图中打开终点"],
+      "input": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "object",
+            "properties": {
+              "latitude": {"type": "number", "minimum": -90, "maximum": 90},
+              "longitude": {"type": "number", "minimum": -180, "maximum": 180}
+            },
+            "required": ["latitude", "longitude"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["to"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {"opened": {"type": "boolean", "enum": [true]}},
+        "required": ["opened"],
+        "additionalProperties": false
+      },
+      "effects": ["execute", "outbound"],
+      "availability": ["view"],
+      "resources": ["apple"],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {"id": "apple.maps"},
+        "action": "execute"
+      }
+    }
+  ]
+}
