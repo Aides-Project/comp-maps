@@ -1,26 +1,78 @@
 # Maps
 
-Maps connects Aides to Apple Maps on a Mac you select. It requires Aides 0.8.1 or later and the Apple host capability v1 on both the client and server. Production installations use the signed Aides catalog.
+## Overview
 
-## Use Maps
+Maps helps you find a place and preview a route on a Mac you choose. It uses
+Apple Maps and keeps results on a temporary map. Maps is in development and
+has no official catalog release yet.
 
-1. Enable Maps in an Area, select the Mac that will make requests and choose the actions to allow. Bind the Maps View to that source. Check the device shown above the map.
-2. Enter a name and choose **Search places**, or enter a street address and choose **Find address**. Compare the addresses and markers before picking a result. An empty search leaves the choice to you.
-3. Choose **Start** or **Destination**. Select a result, pan the map and choose **Use map center**, or type latitude and longitude and choose **Use coordinates**. You can do this with Location Services off.
-4. With both points set, choose **Walking** or **Driving**, then **Preview route**. Check the distance and estimated travel time on the map. If a route is unavailable, check the points and mode before requesting another preview. The preview does not start live navigation.
-5. To continue in Apple Maps, open the destination on the selected Mac. Choose **Clear map** to clear the current preview in Aides.
+## Features
 
-The View supports English and Simplified Chinese. In Chat, the assistant can request a search, address lookup or route preview. After approval, open the latest turn’s task details on the requesting device to see the temporary map. The assistant receives a receipt without the map data. To work with sensitive locations, use the View instead of putting addresses in a chat message.
+- Search for a place by name or look up a street address.
+- Set the start and destination using results, the map center or coordinates.
+- Preview walking or driving distance and travel time. To continue in Apple
+  Maps, open the destination on the selected Mac. A preview never starts
+  live navigation.
+- Use the map in English or Simplified Chinese. The component has no
+  background jobs, location history, export, scripts or alternate provider.
 
-## Access
+## Getting started
 
-The host checks the binding and requests approval for each operation. Searches send a place name or address to Apple Maps. Route previews send two distinct coordinates and a walking or driving preference. Search results and routes belong on the native map, with its Apple attribution and legal links intact.
+1. In a test workspace with Maps enabled in an Area, select the Mac that
+   will make requests. Choose which actions to allow and bind the Maps View
+   to that source. Check the Mac shown above the map.
+2. Enter a name and choose **Search places**, or enter an address and choose
+   **Find address**. Compare the markers and addresses. If there are no
+   results, refine the query or set the point manually.
+3. Choose **Start** or **Destination** and select a result. You can also pan
+   the map and choose **Use map center**, or enter latitude and longitude
+   and choose **Use coordinates**. Set the other point the same way.
+4. With two distinct points set, choose **Walking** or **Driving**, then
+   **Preview route**. If a route is unavailable, check the points and mode
+   before requesting another preview. Choose **Clear map** when finished.
 
-Current location and opening a destination are separate, optional View actions. Enabling current location can prompt for system permission on the selected Mac. If denied, leave that action unchecked and use a manually chosen point. Opening Maps hands off one destination on the selected Mac. Check that Mac before repeating an uncertain handoff.
+## Examples
 
-The component has no background jobs, location history, export, scripts or alternate provider. Keep results together with their Apple map, including its attribution and legal links. See [Apple Maps service terms, Attachment 6](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/). If the Mac goes offline or the grant changes, check the selected Mac and review access before trying again.
+In the synthetic example, searching for “Aster Hall” returns two places.
+Choose 1 West Sample Road as the start and 1 East Sample Road as the
+destination. The sample route takes 16 minutes and covers about 1.3 km.
 
-## Offline checks
+In Chat, try “Find Boston Public Library in Apple Maps.” After approval, open the latest
+turn’s task details on the requesting device to see the temporary map.
+Chat can request a place search, address lookup or route preview. The
+assistant receives a receipt without map results. For sensitive locations,
+use the View to keep addresses out of chat messages.
+
+## Requirements
+
+Use Aides 0.8.1 or later with Apple host capability v1 on both the client
+and server, a compatible map View and a Mac with access to Apple Maps.
+Manual point selection works with Location Services off.
+
+## Permissions
+
+The host checks the binding and requests approval for each operation.
+Searches send the name or address to Apple Maps. Route previews send both
+coordinates and the walking or driving preference. Keep results on the native
+map with Apple attribution and legal links intact. See the
+[Apple Maps service terms, Attachment 6](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/).
+
+Only the View can request these two optional actions. Allow them separately.
+
+- Use the selected Mac’s current location once. macOS may ask for permission
+  on that Mac. If you decline, leave the action off and choose a point manually.
+- Open one destination in Apple Maps. If the outcome is unclear, check the
+  selected Mac before trying again.
+
+If the Mac goes offline or a grant changes, check that Mac and review access
+before retrying.
+
+## Development
+
+Production installations require the signed Aides catalog. GitHub Releases
+serve as version records only. The local archive below is for isolated tests.
+
+### Offline checks
 
 Use Node.js 24.12 or later with the reviewed Aides components tools checkout. Set AIDES_COMPONENT_CLI to its absolute cli/index.mts path. Both workflows must use the same revision with map support.
 
@@ -38,7 +90,7 @@ unzip -t dist/*.zip
 
 The cases are synthetic. They require no access to the device, network or real places.
 
-## Isolated host checks
+### Isolated host checks
 
 Set AIDES_DEBUG_SERVER and AIDES_DESKTOP to isolated debug executables. Run the following from the repository root with the same tools checkout.
 
@@ -50,3 +102,13 @@ done
 ~~~
 
 Offline previews check the declaration and synthetic fixture. Use the bound native View with a test provider to verify map behavior. Check two same-name candidates, address lookup, no results, unavailable routes, out-of-range coordinates, denied location and an uncertain handoff. Decline a request and revoke a binding while approval is pending. Neither should dispatch. Check that a separate approving device never receives a copy of the map. Verify removal clears the binding. Test real system permissions and Apple service responses separately on authorized devices.
+
+## Contributing
+
+Follow the [contribution guide](CONTRIBUTING.md) and
+[development checklist](AGENTS.md). Include a synthetic regression case
+with each change and update the [changelog](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE). Keep the copyright and permission notice with copies.
