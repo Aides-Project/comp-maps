@@ -3,8 +3,8 @@
 ## Overview
 
 Maps helps you find a place and preview a route on a Mac you choose. It uses
-Apple Maps and keeps results on a temporary map. Maps is in development and
-has no official catalog release yet.
+Apple Maps and keeps results on a temporary map. You can plan a trip
+without sharing your current location.
 
 ## Features
 
@@ -18,14 +18,14 @@ has no official catalog release yet.
 
 ## Getting started
 
-1. In a test workspace with Maps enabled in an Area, select the Mac that
-   will make requests. Choose which actions to allow and bind the Maps View
-   to that source. Check the Mac shown above the map.
+1. After installing Maps, add it to an Area. Select the Mac that will
+   make requests and enable the Apple Maps actions you need. Connect the
+   Maps View to that source. Check the Mac shown above the map.
 2. Enter a name and choose **Search places**, or enter an address and choose
    **Find address**. Compare the markers and addresses. If there are no
    results, refine the query or set the point manually.
-3. Choose **Start** or **Destination** and select a result. You can also pan
-   the map and choose **Use map center**, or enter latitude and longitude
+3. Select **Start** or **Destination** and click **Choose point** on a result.
+   You can also pan the map and choose **Use map center**, or enter latitude and longitude
    and choose **Use coordinates**. Set the other point the same way.
 4. With two distinct points set, choose **Walking** or **Driving**, then
    **Preview route**. If a route is unavailable, check the points and mode
@@ -33,12 +33,14 @@ has no official catalog release yet.
 
 ## Examples
 
-In the synthetic example, searching for “Aster Hall” returns two places.
-Choose 1 West Sample Road as the start and 1 East Sample Road as the
-destination. The sample route takes 16 minutes and covers about 1.3 km.
+**Compare two places with the same name.** In this fictional example,
+two markers are labeled “Aster Hall.” Use the addresses to select
+1 West Sample Road as the start and 1 East Sample Road as the destination.
+The example walking route takes 16 minutes and covers about 1.3 km.
 
-In Chat, try “Find Boston Public Library in Apple Maps.” After approval, open the latest
-turn’s task details on the requesting device to see the temporary map.
+**Find a place in Chat.** Try “Find Boston Public Library in Apple Maps.”
+After approval, open the latest turn’s task details on the requesting
+device to see the temporary map.
 Chat can request a place search, address lookup or route preview. The
 assistant receives a receipt without map results. For sensitive locations,
 use the View to keep addresses out of chat messages.
@@ -46,7 +48,8 @@ use the View to keep addresses out of chat messages.
 ## Requirements
 
 Use Aides 0.8.1 or later with Apple host capability v1 on both the client
-and server, a compatible map View and a Mac with access to Apple Maps.
+and workspace server, a compatible map View and a Mac with network access
+to Apple Maps. Route availability depends on the region and travel mode.
 Manual point selection works with Location Services off.
 
 ## Permissions
@@ -61,7 +64,7 @@ Only the View can request these two optional actions. Allow them separately.
 
 - Use the selected Mac’s current location once. macOS may ask for permission
   on that Mac. If you decline, leave the action off and choose a point manually.
-- Open one destination in Apple Maps. If the outcome is unclear, check the
+- Send one destination to Apple Maps on the selected Mac. If the outcome is unclear, check the
   selected Mac before trying again.
 
 If the Mac goes offline or a grant changes, check that Mac and review access
@@ -74,9 +77,10 @@ serve as version records only. The local archive below is for isolated tests.
 
 ### Offline checks
 
-Use Node.js 24.12 or later with the reviewed Aides components tools checkout. Set AIDES_COMPONENT_CLI to its absolute cli/index.mts path. Both workflows must use the same revision with map support.
+Use Node.js 24.12 or later with the reviewed Aides components tools checkout. Set AIDES_COMPONENT_CLI to its absolute cli/index.mts path. All workflow references must use the same revision with map support.
 
 ~~~sh
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 node "$AIDES_COMPONENT_CLI" inspect
 node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales
