@@ -13,8 +13,9 @@ const component = new URL('../component/', import.meta.url)
 
 test('Only a native map receives transient results and explicit action inputs', t => {
   const {run} = project(t, component)
-  const {hostRequirements, pages, hostOperations} = run(['inspect', 'component'])
-  assert.deepEqual(hostRequirements, {apple: 1})
+  const {hostRequirements, pages, hostOperations, chatPages} = run(['inspect', 'component'])
+  assert.deepEqual(hostRequirements, {apple: 1, chatSummary: 1})
+  assert.deepEqual(chatPages, ['views/maps.json'])
   assert.deepEqual(pages, ['views/maps.json'])
   assert.equal(hostOperations.length, 5)
   assert.equal(manifest.id, 'maps')
@@ -22,7 +23,7 @@ test('Only a native map receives transient results and explicit action inputs', 
   assert.deepEqual(run(['validate', 'component']).files.sort(), [
     'component.json', 'connector/maps.json', 'locales/en.json', 'locales/zh-Hans.json', 'views/maps.json'
   ])
-  assert.deepEqual(Object.keys(page).sort(), ['actions', 'layout', 'presentationVersion', 'state', 'title'])
+  assert.deepEqual(Object.keys(page).sort(), ['actions', 'chat', 'emptyState', 'errorState', 'layout', 'presentationVersion', 'state', 'title'])
   assert.equal(page.presentationVersion, 4)
   assert.deepEqual(page.layout, [{type: 'map', title: '@l10n:maps.heading', accessibility: '@l10n:maps.accessibility'}])
   assert.deepEqual(page.state, {query: '', from: '', to: '', mode: ''})

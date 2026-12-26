@@ -3,6 +3,8 @@
   "component.description": "在 Apple 地图上查找地点和地址、选点，预览步行或驾车路线。",
   "connector.maps.name": "Apple 地图",
   "view.maps.name": "地图",
+  "maps.empty": "没有找到地点。请尝试更具体的名称，或手动选点。",
+  "maps.unavailable": "无法预览地图。请检查所选 Mac 及其 Apple 地图访问权限。",
   "maps.heading": "地点与路线",
   "maps.accessibility": "Apple 地图。搜索地点或在地图上选点。也可以手动输入坐标，无需共享当前位置。",
   "ui.maps.query": "地点或地址",

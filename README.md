@@ -45,10 +45,21 @@ Chat can request a place search, address lookup or route preview. The
 assistant receives a receipt without map results. For sensitive locations,
 use the View to keep addresses out of chat messages.
 
+**Preview a route in Chat.** Supply two distinct coordinates and a travel
+mode. For example, “Use Apple Maps to preview a walk from 12.125, -34.25 to
+12.13, -34.26.” These sample points may have no available route.
+The preview stays on the requesting device for up to five minutes. It also
+expires when you start another turn or revoke access. Approving on another
+device does not send the map to that device.
+
+If there are no results, check the place name or choose a point manually
+in the Maps View. Reopening task details never repeats the search, requests
+your location or launches another app.
+
 ## Requirements
 
-Use Aides 0.8.1 or later with Apple host capability v1 on both the client
-and workspace server, a compatible map View and a Mac with network access
+Use Aides 0.8.3 or later with Apple host capability v1 and chat summary v1
+on both the client and workspace server, a compatible map View and a Mac with network access
 to Apple Maps. Route availability depends on the region and travel mode.
 Manual point selection works with Location Services off.
 
@@ -77,10 +88,10 @@ serve as version records only. The local archive below is for isolated tests.
 
 ### Offline checks
 
-Use Node.js 24.12 or later with the reviewed Aides components tools checkout. Set AIDES_COMPONENT_CLI to its absolute cli/index.mts path. All workflow references must use the same revision with map support.
+Use Node.js 24.12 or later with the reviewed Aides components tools checkout. Set AIDES_COMPONENT_CLI to its absolute cli/index.mts path. All workflow references must use the same revision with map and chat summary support.
 
 ~~~sh
-node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" publication check --version 1.1.0
 node "$AIDES_COMPONENT_CLI" inspect
 node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales
@@ -99,13 +110,13 @@ The cases are synthetic. They require no access to the device, network or real p
 Set AIDES_DEBUG_SERVER and AIDES_DESKTOP to isolated debug executables. Run the following from the repository root with the same tools checkout.
 
 ~~~sh
-node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/maps-1.0.0.zip
+node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/maps-1.1.0.zip
 for state in normal empty error denied; do
   node "$AIDES_COMPONENT_CLI" preview component views/maps.json "$state" test/fixtures/preview.json zh-Hans
 done
 ~~~
 
-Offline previews check the declaration and synthetic fixture. Use the bound native View with a test provider to verify map behavior. Check two same-name candidates, address lookup, no results, unavailable routes, out-of-range coordinates, denied location and an uncertain handoff. Decline a request and revoke a binding while approval is pending. Neither should dispatch. Check that a separate approving device never receives a copy of the map. Verify removal clears the binding. Test real system permissions and Apple service responses separately on authorized devices.
+Offline previews check the declaration and synthetic fixture. Use the bound native View with a test provider to verify map behavior. Check two same-name candidates, address lookup, no results, unavailable routes, out-of-range coordinates, denied location and an uncertain handoff. Decline a request and revoke a binding while approval is pending. Neither should dispatch. Check that a separate approving device never receives a copy of the map. Verify removal clears the binding. On the requesting device, check Apple attribution and legal links. Confirm the map disappears on expiry, a new turn or revocation without issuing a fresh query. Test real system permissions and Apple service responses separately on authorized devices.
 
 ## Contributing
 

@@ -1,6 +1,22 @@
 {
   "presentationVersion": 4,
   "title": "@l10n:view.maps.name",
+  "emptyState": "@l10n:maps.empty",
+  "errorState": "@l10n:maps.unavailable",
+  "chat": [
+    {
+      "mode": "temporary", "connector": "maps", "operation": "search", "layout": "map",
+      "fields": ["items.name", "items.address", "items.point.latitude", "items.point.longitude"]
+    },
+    {
+      "mode": "temporary", "connector": "maps", "operation": "geocode", "layout": "map",
+      "fields": ["items.name", "items.address", "items.point.latitude", "items.point.longitude"]
+    },
+    {
+      "mode": "temporary", "connector": "maps", "operation": "route", "layout": "map",
+      "fields": ["points.latitude", "points.longitude", "meters", "seconds"]
+    }
+  ],
   "state": { "query": "", "from": "", "to": "", "mode": "" },
   "actions": [
     { "id": "search", "operation": "search", "name": "@l10n:ui.maps.search", "input": { "query": "$state.query" } },

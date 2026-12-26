@@ -24,9 +24,13 @@
 
 **在聊天中查找地点。** 试着说“用 Apple 地图查找波士顿公共图书馆”。批准后，在发起请求的设备上打开最近一轮对话的任务详情，即可查看临时地图。聊天可以请求搜索地点、查找地址和预览路线。助手只收到回执，无法读取地图结果。如果地址敏感，直接在“地图”视图中输入，避免写进聊天消息。
 
+**在聊天中预览路线。** 给出两个不同的坐标和出行方式，例如“用 Apple 地图预览从 12.125, -34.25 到 12.13, -34.26 的步行路线”。这里的坐标只作示例，可能没有可用路线。预览只显示在发起请求的设备上，最长保留五分钟。新一轮对话开始或授权撤销后，旧预览也会失效。在其他设备上批准请求不会将地图复制到该设备。
+
+如果没有结果，请核对地点名称，或在“地图”视图中手动选点。重新打开任务详情不会再次查询，也不会自动定位或打开外部应用。
+
 ## 使用条件 {#requirements}
 
-客户端和工作区服务器都需要 Aides 0.8.1 或更高版本，并支持 Apple 宿主能力 v1。还需要兼容的地图视图，以及能联网访问 Apple 地图的 Mac。路线是否可用取决于地区和出行方式。关闭定位服务后仍能手动选点。
+客户端和工作区服务器都需要 Aides 0.8.3 或更高版本，并支持 Apple 宿主能力 v1 和聊天摘要 v1。还需要兼容的地图视图，以及能联网访问 Apple 地图的 Mac。路线是否可用取决于地区和出行方式。关闭定位服务后仍能手动选点。
 
 ## 权限 {#permissions}
 
@@ -45,10 +49,10 @@ Aides 在每次操作前都会检查绑定并请求批准。搜索会将地点�
 
 ### 离线检查
 
-使用 Node.js 24.12 或更高版本，将 AIDES_COMPONENT_CLI 设为已审阅的 Aides 组件工具仓中 cli/index.mts 的绝对路径。所有工作流引用应固定到同一个支持地图的工具提交。
+使用 Node.js 24.12 或更高版本，将 AIDES_COMPONENT_CLI 设为已审阅的 Aides 组件工具仓中 cli/index.mts 的绝对路径。所有工作流引用应固定到同一个支持地图和聊天摘要的工具提交。
 
 ~~~sh
-node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" publication check --version 1.1.0
 node "$AIDES_COMPONENT_CLI" inspect
 node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales
@@ -67,13 +71,13 @@ unzip -t dist/*.zip
 将 AIDES_DEBUG_SERVER 和 AIDES_DESKTOP 分别指向隔离的调试程序。在仓库根目录用同一份工具执行以下命令。
 
 ~~~sh
-node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/maps-1.0.0.zip
+node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/maps-1.1.0.zip
 for state in normal empty error denied; do
   node "$AIDES_COMPONENT_CLI" preview component views/maps.json "$state" test/fixtures/preview.json zh-Hans
 done
 ~~~
 
-离线预览只检查声明和合成样例。用接入测试服务的原生视图验证同名地点、地址查询、空结果、路线不可用、坐标越界、定位被拒和打开结果不明。分别测试拒绝请求和审批期间撤销绑定，确认两种情况下都不派发操作。检查其他审批设备无法取得地图副本，卸载后绑定已清除。系统权限和 Apple 服务响应须另在获授权的设备上实测。
+离线预览只检查声明和合成样例。用接入测试服务的原生视图验证同名地点、地址查询、空结果、路线不可用、坐标越界、定位被拒和打开结果不明。分别测试拒绝请求和审批期间撤销绑定，确认两种情况下都不派发操作。检查其他审批设备无法取得地图副本，卸载后绑定已清除。在发起请求的设备上确认临时地图保留 Apple 标识和法律链接，并在到期、开启新一轮对话或撤权后消失。检查过期预览不会触发新的查询。系统权限和 Apple 服务响应须另在获授权的设备上实测。
 
 ## 参与贡献 {#contributing}
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- View place, address and route results on a temporary native Apple Maps card in Chat. The card keeps Apple attribution and legal links on the requesting device.
+- See English and Simplified Chinese guidance for empty or unavailable previews. You can still choose points manually without location access.
+
+### Upgrade
+
+- Requires Aides 0.8.3 or later. Current location and opening Apple Maps still require separate requests in the Maps View.
+
 ## 1.0.0
 
 ### Added

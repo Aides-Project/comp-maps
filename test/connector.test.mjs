@@ -47,7 +47,7 @@ test('Workflow cases exercise approved and blocked callers on each operation', t
   }
   const source = join(dir, 'component/component.json')
   const manifest = JSON.parse(readFileSync(source, 'utf8'))
-  assert.equal(manifest.minAidesVersion, '0.8.1')
-  writeFileSync(source, JSON.stringify({...manifest, minAidesVersion: '0.8.0'}))
+  assert.equal(manifest.minAidesVersion, '0.8.3')
+  writeFileSync(source, JSON.stringify({...manifest, minAidesVersion: '0.8.2'}))
   assert.equal(run(['validate', 'component'], 1).ok, false)
 })

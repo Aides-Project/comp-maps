@@ -3,6 +3,8 @@
   "component.description": "Find places and addresses, choose points and preview walking or driving routes with Apple Maps.",
   "connector.maps.name": "Apple Maps",
   "view.maps.name": "Maps",
+  "maps.empty": "No places found. Try a more specific name or choose a point manually.",
+  "maps.unavailable": "The map preview is unavailable. Check the selected Mac and its Apple Maps access.",
   "maps.heading": "Places and routes",
   "maps.accessibility": "Apple Maps. Search for a place or choose a point on the map. You can enter coordinates without sharing your current location.",
   "ui.maps.query": "Place or address",
