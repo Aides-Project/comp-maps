@@ -21,7 +21,7 @@ test('Only a native map receives transient results and explicit action inputs', 
   assert.equal(manifest.id, 'maps')
   assert.deepEqual(manifest.views[0].requires, ['connector:maps'])
   assert.deepEqual(run(['validate', 'component']).files.sort(), [
-    'component.json', 'connector/maps.json', 'locales/en.json', 'locales/zh-Hans.json', 'views/maps.json'
+    'component.json', 'connectors/maps.json', 'locales/en.json', 'locales/zh-Hans.json', 'views/maps.json'
   ])
   assert.deepEqual(Object.keys(page).sort(), ['actions', 'chat', 'emptyState', 'errorState', 'layout', 'presentationVersion', 'state', 'title'])
   assert.equal(page.presentationVersion, 4)

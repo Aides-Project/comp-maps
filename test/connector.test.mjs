@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { project } from './tools.mjs'
-import connector from '../component/connector/maps.json' with {type: 'json'}
+import connector from '../component/connectors/maps.json' with {type: 'json'}
 import cases from './fixtures/contracts.json' with {type: 'json'}
 
 const component = new URL('../component/', import.meta.url)
@@ -47,7 +47,10 @@ test('Workflow cases exercise approved and blocked callers on each operation', t
   }
   const source = join(dir, 'component/component.json')
   const manifest = JSON.parse(readFileSync(source, 'utf8'))
-  assert.equal(manifest.minAidesVersion, '0.8.3')
-  writeFileSync(source, JSON.stringify({...manifest, minAidesVersion: '0.8.2'}))
-  assert.equal(run(['validate', 'component'], 1).ok, false)
+  assert.equal(manifest.minAidesVersion, '0.8.6')
+  assert.equal(manifest.connectors[0].entry, 'connectors/maps.json')
+  for (const minAidesVersion of ['0.8.2', '0.8.5']) {
+    writeFileSync(source, JSON.stringify({...manifest, minAidesVersion}))
+    assert.equal(run(['validate', 'component'], 1).ok, false)
+  }
 })

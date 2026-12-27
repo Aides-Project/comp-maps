@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { project } from './tools.mjs'
 import page from '../component/views/maps.json' with {type: 'json'}
-import connector from '../component/connector/maps.json' with {type: 'json'}
+import connector from '../component/connectors/maps.json' with {type: 'json'}
 import fixture from './fixtures/preview.json' with {type: 'json'}
 import en from '../component/locales/en.json' with {type: 'json'}
 import zh from '../component/locales/zh-Hans.json' with {type: 'json'}

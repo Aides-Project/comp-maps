@@ -3,11 +3,11 @@
   "id": "maps",
   "name": "Maps",
   "version": "1.1.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Find places and addresses, choose points and preview walking or driving routes with Apple Maps.",
   "license": "MIT",
   "connectors": [
-    { "id": "maps", "name": "Apple Maps", "entry": "connector/maps.json", "aliases": ["地图", "Apple 地图"] }
+    { "id": "maps", "name": "Apple Maps", "entry": "connectors/maps.json", "aliases": ["地图", "Apple 地图"] }
   ],
   "views": [
     { "id": "maps", "name": "Maps", "entry": "views/maps.json", "requires": ["connector:maps"] }

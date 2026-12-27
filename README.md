@@ -58,7 +58,7 @@ your location or launches another app.
 
 ## Requirements
 
-Use Aides 0.8.3 or later with Apple host capability v1 and chat summary v1
+Use Aides 0.8.6 or later with Apple host capability v1 and chat summary v1
 on both the client and workspace server, a compatible map View and a Mac with network access
 to Apple Maps. Route availability depends on the region and travel mode.
 Manual point selection works with Location Services off.

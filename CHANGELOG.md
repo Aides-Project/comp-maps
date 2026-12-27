@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Maps now requires Aides 0.8.6 or later to load the connector from the new connectors directory. Existing Apple Maps permissions stay the same.
+
 ## 1.1.0
 
 ### Added
